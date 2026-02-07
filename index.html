@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<title>Valentin kérdés</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin-top: 100px;
+    position: relative;
+  }
+  #buttons {
+    position: relative;
+    display: inline-block;
+  }
+  button {
+    font-size: 20px;
+    padding: 10px 20px;
+    cursor: pointer;
+  }
+  #yes {
+    position: relative;
+    z-index: 2;
+  }
+  #no {
+    margin-left: 20px;
+    z-index: 1;
+  }
+</style>
+</head>
+<body>
+
+<h1>Lennél a Valentinom? 💘</h1>
+
+<div id="buttons">
+  <button id="yes">Igen</button>
+  <button id="no">Nem</button>
+</div>
+
+<script>
+  const yesBtn = document.getElementById("yes");
+  const noBtn = document.getElementById("no");
+
+  const noTexts = [
+    "Nem",
+    "Kérlek szépen 🥺",
+    "Lécciiii 😭",
+    "Ne csináld már 😩",
+    "Most már nincs visszaút 😏"
+  ];
+
+  let clickCount = 0;
+
+  noBtn.addEventListener("click", () => {
+    clickCount++;
+
+    let size = parseInt(window.getComputedStyle(yesBtn).fontSize);
+    yesBtn.style.fontSize = (size + 25) + "px";
+
+    if (clickCount < noTexts.length) {
+      noBtn.textContent = noTexts[clickCount];
+    }
+
+    if (clickCount >= 3) {
+      yesBtn.style.position = "absolute";
+      yesBtn.style.left = "0";
+      yesBtn.style.top = "0";
+    }
+  });
+
+  yesBtn.addEventListener("click", () => {
+    document.body.innerHTML = "<h1>💖 Tudtam! 💖</h1>";
+  });
+</script>
+
+</body>
+</html>
